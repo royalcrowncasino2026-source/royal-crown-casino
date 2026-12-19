@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>ROYAL CROWN</title>
+  <link rel="stylesheet" href="css/rc.css" />
+</head>
+<body>
+  <div id="gateBox" class="wrap" style="padding-top:28px;">
+    <div class="card">
+      <div class="gold" style="font-size:20px;text-align:center;">👑 ROYAL CROWN</div>
+      <div class="mut" style="text-align:center;margin-bottom:10px;">Register ya 4-digit PIN Login ke bina entry nahi</div>
+      <div class="g2" style="margin-bottom:8px;">
+        <button class="btn p" type="button" onclick="authMode('login')">Login / PIN</button>
+        <button class="btn s" type="button" onclick="authMode('reg')">Register</button>
+      </div>
+      <input id="gPhone" class="inp" type="tel" maxlength="10" placeholder="+91 10-digit mobile" />
+      <input id="gPin" class="inp" type="password" maxlength="4" inputmode="numeric" placeholder="4-digit PIN" />
+      <div id="regFields" class="hide">
+        <input id="gName" class="inp" type="text" placeholder="Username" />
+        <input id="gDob" class="inp" type="date" />
+      </div>
+      <button id="gSubmit" class="btn p" type="button" style="width:100%;" onclick="doAuth()">Unlock Terminal</button>
+      <div id="gMsg" class="mut" style="margin-top:8px;"></div>
+    </div>
+  </div>
+
+  <div id="appBox" class="wrap hide">
+    <div class="card row">
+      <div><div class="gold">👑 ROYAL CROWN</div><div id="uLine" class="mut">Member</div></div>
+      <div class="row"><span id="balTxt" class="gold">₹0.00</span><button class="btn p" onclick="openDep()">+ Deposit</button><button class="btn s" onclick="logout()">Exit</button></div>
+    </div>
+
+    <section id="v-wingo" class="card">
+      <div class="row"><strong>WinGo</strong><div class="row"><button class="btn s" onclick="setWg(30)">30s</button><button class="btn s" onclick="setWg(60)">1m</button><button class="btn s" onclick="setWg(180)">3m</button></div></div>
+      <div class="row" style="margin:8px 0;"><span class="mut">Timer: <strong id="wgTimer" class="gold">00:30</strong></span><span class="mut">Fee (20%): <strong id="wgFee" class="gold">₹2.00</strong></span></div>
+      <div class="g3"><button class="btn" style="background:#22c55e;color:#061109;" onclick="betWg('Green',1.9)">Green</button><button class="btn" style="background:#a855f7;color:#fff;" onclick="betWg('Violet',3.2)">Violet</button><button class="btn" style="background:#ef4444;color:#fff;" onclick="betWg('Red',1.9)">Red</button></div>
+      <div id="wgBalls" class="balls"></div>
+      <div class="g2"><button class="btn s" onclick="betWg('Big',1.9)">Big</button><button class="btn s" onclick="betWg('Small',1.9)">Small</button></div>
+    </section>
+
+    <section id="v-games" class="card hide">
+      <strong>Aviator Live</strong>
+      <div id="avMult" class="mult">1.00x</div>
+      <div class="g2"><button id="avStart" class="btn p" onclick="startAv()">Launch</button><button id="avCash" class="btn s" onclick="cashAv()" disabled>Cash Out</button></div>
+      <div class="card" style="margin-top:10px;"><div class="g3"><button class="btn s" onclick="playDvt('Dragon')">Dragon</button><button class="btn s" onclick="playDvt('Tie')">Tie</button><button class="btn s" onclick="playDvt('Tiger')">Tiger</button></div></div>
+      <div class="card"><button class="btn p" style="width:100%;margin-bottom:8px;" onclick="startMines()">New Mines Grid</button><div id="minesGrid" class="balls"></div></div>
+    </section>
+
+    <section id="v-wallet" class="card hide">
+      <div class="row"><strong>Wallet & 20% Ledger</strong><button class="btn s" onclick="openWd()">Withdraw</button></div>
+      <div style="margin-top:8px;">Balance: <strong id="wBal" class="gold">₹0.00</strong></div>
+      <div>20% Fee Ledger: <strong id="wFee" class="gold">₹0.00</strong></div>
+      <div id="histBox" class="mut" style="margin-top:8px;">No bets yet</div>
+    </section>
+
+    <section id="v-wheel" class="card hide" style="text-align:center;">
+      <div id="whOut" class="mult" style="font-size:22px;">Tap Spin</div>
+      <button class="btn p" style="width:100%;" onclick="spinWh()">Spin Wheel</button>
+    </section>
+
+    <div class="card">
+      <div class="row"><span class="mut">Stake (₹)</span><div class="row"><button class="btn s" onclick="setStake(10)">₹10</button><button class="btn s" onclick="setStake(50)">₹50</button><button class="btn s" onclick="setStake(100)">₹100</button></div></div>
+      <input id="stakeInp" class="inp" type="number" min="1" value="10" oninput="syncUi()" />
+    </div>
+
+    <nav class="nav">
+      <button class="on" data-v="wingo" onclick="go('wingo')">🎯 WinGo</button>
+      <button data-v="games" onclick="go('games')">✈️ Games</button>
+      <button data-v="wallet" onclick="go('wallet')">💼 Wallet</button>
+      <button data-v="wheel" onclick="go('wheel')">🎡 Wheel</button>
+    </nav>
+  </div>
+
+  <div id="depBox" class="hide" style="position:fixed;inset:0;background:rgba(0,0,0,.85);display:none;align-items:center;justify-content:center;padding:16px;z-index:90;">
+    <div class="card" style="width:100%;max-width:380px;">
+      <div class="row"><strong>Deposit • <span id="depT" class="gold">05:00</span></strong><button class="btn s" onclick="closeDep()">✕</button></div>
+      <div class="mut" style="margin:6px 0;">UPI: royalcrown@upi</div>
+      <input id="depAmt" class="inp" type="number" min="100" placeholder="Min ₹100" />
+      <input id="depUtr" class="inp" type="text" placeholder="UTR Number" />
+      <button class="btn p" style="width:100%;" onclick="addDep()">Credit Balance</button>
+    </div>
+  </div>
+
+  <script src="js/rc-app.js"></script>
+</body>
+</html>
