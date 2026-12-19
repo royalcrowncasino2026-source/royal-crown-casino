@@ -1,0 +1,21 @@
+:root { --bg:#07070b; --card:#14131c; --gold:#ffd000; --or:#ff6a00; --txt:#fff8eb; --mut:#b5a892; --bd:rgba(255,208,0,.35); }
+* { box-sizing:border-box; margin:0; padding:0; -webkit-tap-highlight-color:transparent; }
+body { background:radial-gradient(circle at top,#2b1302 0%,var(--bg) 58%); color:var(--txt); font-family:system-ui,-apple-system,sans-serif; min-height:100vh; padding-bottom:84px; }
+.wrap { max-width:480px; margin:0 auto; padding:12px; }
+.card { border:1px solid var(--bd); border-radius:16px; padding:12px; background:linear-gradient(160deg,#121118,#191722); margin-bottom:12px; }
+.row { display:flex; gap:8px; align-items:center; justify-content:space-between; flex-wrap:wrap; }
+.g2 { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+.g3 { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; }
+.btn { border:none; border-radius:11px; padding:10px 12px; font-weight:800; font-size:12.5px; cursor:pointer; }
+.p { background:linear-gradient(135deg,var(--or),var(--gold)); color:#120b01; }
+.s { background:rgba(255,208,0,.14); color:var(--gold); border:1px solid var(--bd); }
+.inp { width:100%; padding:10px; margin:6px 0; border-radius:10px; border:1px solid var(--bd); background:#09090e; color:#fff; }
+.mut { color:var(--mut); font-size:12px; }
+.gold { color:var(--gold); font-weight:900; }
+.hide { display:none; }
+.balls { display:grid; grid-template-columns:repeat(5,1fr); gap:6px; margin:8px 0; }
+.ball { height:38px; border-radius:999px; border:1px solid var(--bd); background:#1d1b28; color:var(--gold); font-weight:900; cursor:pointer; }
+.mult { font-size:34px; font-weight:900; color:var(--gold); text-align:center; padding:14px 0; }
+.nav { position:fixed; left:0; right:0; bottom:0; max-width:480px; margin:0 auto; display:grid; grid-template-columns:repeat(4,1fr); background:#0c0b12; border-top:1px solid var(--bd); padding:8px; }
+.nav button { background:none; border:none; color:var(--mut); font-size:11px; font-weight:800; cursor:pointer; }
+.nav button.on { color:var(--gold); }
